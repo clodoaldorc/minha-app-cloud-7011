@@ -1,0 +1,9 @@
+{
+  "aluno_id": "aluno-7011",
+  "device_id": "sensor-7011",
+  "recebidos": 7,
+  "processados_unicos": 5,
+  "duplicados_ignorados": 1,
+  "enviados_dlq": 1,
+  "temperatura_media": 62.74
+}

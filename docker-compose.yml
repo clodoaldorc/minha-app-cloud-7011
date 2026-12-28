@@ -1,0 +1,7 @@
+services:
+  api-7011:
+    build: .
+    image: minha-app-cloud:7011-v1
+    container_name: api-7011
+    ports:
+      - "8080:8080"

@@ -1,0 +1,22 @@
+2026-12-28T17:09:23.779316+00:00 [INGESTAO] {"event_id": "28aaa822-56ac-46e3-9ace-422dd240ced2", "device_id": "sensor-7011", "temperature": 64.2}
+2026-12-28T17:09:23.779373+00:00 [INGESTAO] {"event_id": "6eb20530-bc83-4783-aa70-6042ca2cc6e1", "device_id": "sensor-7011", "temperature": 46.8}
+2026-12-28T17:09:23.779388+00:00 [INGESTAO] {"event_id": "80f112da-40e0-4d09-8bda-757a1b74aaef", "device_id": "sensor-7011", "temperature": 52.2}
+2026-12-28T17:09:23.779400+00:00 [INGESTAO] {"event_id": "6fa8475c-e566-434f-9a0d-a31e0c45c955", "device_id": "sensor-7011", "temperature": 85.6}
+2026-12-28T17:09:23.779416+00:00 [INGESTAO] {"event_id": "de03c7e4-0816-41e5-b172-a6b4070a1980", "device_id": "sensor-7011", "temperature": 64.9}
+2026-12-28T17:09:23.779427+00:00 [INGESTAO] {"event_id": "6eb20530-bc83-4783-aa70-6042ca2cc6e1", "device_id": "sensor-7011", "temperature": 46.8}
+2026-12-28T17:09:23.779470+00:00 [INGESTAO] {"event_id": "15f49f38-109e-4c3a-bbd0-dad559c791cc", "device_id": "sensor-7011", "temperature": "corrompido"}
+2026-12-28T17:09:23.779497+00:00 [PROCESSADO] 28aaa822-56ac-46e3-9ace-422dd240ced2 temperatura=64.2
+2026-12-28T17:09:23.779504+00:00 [ACK] 28aaa822-56ac-46e3-9ace-422dd240ced2
+2026-12-28T17:09:23.779516+00:00 [PROCESSADO] 6eb20530-bc83-4783-aa70-6042ca2cc6e1 temperatura=46.8
+2026-12-28T17:09:23.779521+00:00 [ACK] 6eb20530-bc83-4783-aa70-6042ca2cc6e1
+2026-12-28T17:09:23.779531+00:00 [PROCESSADO] 80f112da-40e0-4d09-8bda-757a1b74aaef temperatura=52.2
+2026-12-28T17:09:23.779537+00:00 [ACK] 80f112da-40e0-4d09-8bda-757a1b74aaef
+2026-12-28T17:09:23.779545+00:00 [PROCESSADO] 6fa8475c-e566-434f-9a0d-a31e0c45c955 temperatura=85.6
+2026-12-28T17:09:23.779549+00:00 [ACK] 6fa8475c-e566-434f-9a0d-a31e0c45c955
+2026-12-28T17:09:23.779561+00:00 [PROCESSADO] de03c7e4-0816-41e5-b172-a6b4070a1980 temperatura=64.9
+2026-12-28T17:09:23.779566+00:00 [ACK] de03c7e4-0816-41e5-b172-a6b4070a1980
+2026-12-28T17:09:23.779573+00:00 [DUPLICADO] 6eb20530-bc83-4783-aa70-6042ca2cc6e1 ignorado
+2026-12-28T17:09:23.779577+00:00 [ACK] 6eb20530-bc83-4783-aa70-6042ca2cc6e1
+2026-12-28T17:09:23.779584+00:00 [DLQ] 15f49f38-109e-4c3a-bbd0-dad559c791cc invalido, isolado
+2026-12-28T17:09:23.779590+00:00 [ACK] 15f49f38-109e-4c3a-bbd0-dad559c791cc
+2026-12-28T17:09:23.780157+00:00 [RESUMO] {"aluno_id": "aluno-7011", "device_id": "sensor-7011", "recebidos": 7, "processados_unicos": 5, "duplicados_ignorados": 1, "enviados_dlq": 1, "temperatura_media": 62.74}

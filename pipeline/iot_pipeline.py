@@ -1,54 +1,62 @@
 import json
-from pathlib import Path
-from typing import Iterable
+import queue
+import uuid
+import random
+from datetime import datetime, timezone
+
+DEVICE_ID = "sensor-7011"
 
 
-def process_events(events: Iterable[dict], dlq_path: str = "dlq_events.jsonl") -> dict:
-    seen_ids: set[str] = set()
-    accepted = []
-    duplicates = []
-    dlq_records = []
-
-    dlq_file = Path(dlq_path)
-    dlq_file.parent.mkdir(parents=True, exist_ok=True)
-
-    for event in events:
-        if not isinstance(event, dict):
-            dlq_records.append({"reason": "not_a_dict", "raw": event})
-            continue
-
-        event_id = event.get("event_id")
-        device_id = event.get("device_id")
-        temp = event.get("temperature")
-
-        if not event_id or not device_id or not isinstance(temp, (int, float)) or isinstance(temp, bool):
-            dlq_records.append({"reason": "schema_validation_failed", "event": event})
-            continue
-
-        if event_id in seen_ids:
-            duplicates.append(event_id)
-            continue
-
-        seen_ids.add(event_id)
-        accepted.append(event)
-
-    if dlq_records:
-        with dlq_file.open("a", encoding="utf-8") as f:
-            for item in dlq_records:
-                f.write(json.dumps(item, ensure_ascii=False) + "\n")
-
-    return {
-        "accepted_count": len(accepted),
-        "duplicates_ignored": duplicates,
-        "dlq_count": len(dlq_records),
-        "dlq_path": str(dlq_file),
-    }
+def log(etapa, msg):
+    print(f"{datetime.now(timezone.utc).isoformat()} [{etapa}] {msg}")
 
 
-if __name__ == "__main__":
-    sample = [
-        {"event_id": "evt-101", "device_id": "motor-a1", "temperature": 71.2},
-        {"event_id": "evt-101", "device_id": "motor-a1", "temperature": 71.2},
-        {"event_id": "evt-102", "device_id": "motor-a2", "temperature": "corrupted"},
-    ]
-    print(json.dumps(process_events(sample), indent=2, ensure_ascii=False))
+def evento(temperatura):
+    return {"event_id": str(uuid.uuid4()), "device_id": DEVICE_ID, "temperature": temperatura}
+
+
+# 1) Simulador: 5 eventos validos, 1 duplicado e 1 invalido
+validos = [evento(round(random.uniform(40, 90), 1)) for _ in range(5)]
+enviados = validos + [dict(validos[1]), evento("corrompido")]
+
+fila = queue.Queue()
+for e in enviados:
+    fila.put(e)
+    log("INGESTAO", json.dumps(e))
+
+# 2) Consumidor idempotente: o ACK so acontece depois de processar
+processados, banco, dlq, duplicados = set(), [], [], 0
+
+while not fila.empty():
+    e = fila.get()
+    eid = e["event_id"]
+    if eid in processados:
+        duplicados += 1
+        log("DUPLICADO", f"{eid} ignorado")
+    elif not isinstance(e["temperature"], (int, float)):
+        dlq.append(e)
+        log("DLQ", f"{eid} invalido, isolado")
+    else:
+        banco.append(e)
+        processados.add(eid)
+        log("PROCESSADO", f"{eid} temperatura={e['temperature']}")
+    fila.task_done()
+    log("ACK", eid)
+
+# 3) Grava a DLQ e o resumo
+with open("dlq_events.jsonl", "w") as f:
+    for e in dlq:
+        f.write(json.dumps(e) + "\n")
+
+resumo = {
+    "aluno_id": "aluno-7011",
+    "device_id": DEVICE_ID,
+    "recebidos": len(enviados),
+    "processados_unicos": len(banco),
+    "duplicados_ignorados": duplicados,
+    "enviados_dlq": len(dlq),
+    "temperatura_media": round(sum(e["temperature"] for e in banco) / len(banco), 2),
+}
+with open("resumo_7011.json", "w") as f:
+    json.dump(resumo, f, indent=2)
+log("RESUMO", json.dumps(resumo))
