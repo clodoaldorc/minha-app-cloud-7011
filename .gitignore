@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 saida_curl_aluno_7011.txt
+dlq_events.jsonl
