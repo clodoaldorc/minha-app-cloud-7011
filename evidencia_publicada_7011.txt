@@ -1,0 +1,239 @@
+=== ENDPOINT PUBLICADO aluno-7011 ===
+
+=== GET /health (200) ===
+* Host api-7011.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to api-7011.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [78 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "api-7011.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://api-7011.onrender.com/health
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: api-7011.onrender.com]
+* [HTTP/2] [1] [:path: /health]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /health HTTP/2
+> Host: api-7011.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 200 
+< date: Mon, 28 Dec 2026 17:53:13 GMT
+< content-type: application/json
+< rndr-id: 21d48a16-817b-46ff
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-7011
+< x-render-origin-server: gunicorn
+< cf-cache-status: DYNAMIC
+< cf-ray: a7126c5a8f83f88f-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [40 bytes data]
+* Connection #0 to host api-7011.onrender.com left intact
+{"aluno_id":"aluno-7011","status":"ok"}
+
+
+=== PUT sem nome (400) ===
+* Host api-7011.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to api-7011.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "api-7011.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://api-7011.onrender.com/itens/1
+* [HTTP/2] [1] [:method: PUT]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: api-7011.onrender.com]
+* [HTTP/2] [1] [:path: /itens/1]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [content-type: application/json]
+* [HTTP/2] [1] [content-length: 16]
+} [5 bytes data]
+> PUT /itens/1 HTTP/2
+> Host: api-7011.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 16
+> 
+} [16 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 400 
+< date: Mon, 28 Dec 2026 17:53:13 GMT
+< content-type: application/json
+< cf-cache-status: DYNAMIC
+< rndr-id: 6498915c-3f32-43c0
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-7011
+< x-render-origin-server: gunicorn
+< cf-ray: a7126c5b6b2f6741-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [36 bytes data]
+* Connection #0 to host api-7011.onrender.com left intact
+{"erro":"campo 'nome' obrigatorio"}
+
+
+=== GET /resumo (200) ===
+* Host api-7011.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to api-7011.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [80 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "api-7011.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://api-7011.onrender.com/resumo
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: api-7011.onrender.com]
+* [HTTP/2] [1] [:path: /resumo]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /resumo HTTP/2
+> Host: api-7011.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 200 
+< date: Mon, 28 Dec 2026 17:53:13 GMT
+< content-type: application/json
+< rndr-id: f992581a-a008-44d7
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-7011
+< x-render-origin-server: gunicorn
+< cf-cache-status: DYNAMIC
+< cf-ray: a7126c5c4b1b4f2c-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [157 bytes data]
+* Connection #0 to host api-7011.onrender.com left intact
+{"aluno_id":"aluno-7011","device_id":"sensor-7011","duplicados_ignorados":1,"enviados_dlq":1,"processados_unicos":5,"recebidos":7,"temperatura_media":62.74}
+
